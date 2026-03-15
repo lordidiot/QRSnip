@@ -1,0 +1,17 @@
+# macOS / Finder
+.DS_Store
+
+# SwiftPM
+.build/
+.swiftpm/
+
+# Local cache/workaround directories
+.home/
+
+# Packaged app output
+dist/
+
+# Xcode user data
+*.xcuserstate
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
