@@ -3,7 +3,7 @@ import AppKit
 private let appCoordinator = AppCoordinator()
 
 @main
-struct QRRegionScannerMain {
+struct QRSnipMain {
     static func main() {
         let app = NSApplication.shared
         app.delegate = appCoordinator

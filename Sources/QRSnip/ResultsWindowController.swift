@@ -9,7 +9,7 @@ final class ResultsWindowController: NSWindowController, NSWindowDelegate {
         let hostingController = NSHostingController(rootView: contentView)
 
         let window = ResultsWindow(contentViewController: hostingController)
-        window.title = "QR Scan Results"
+        window.title = "QRSnip Results"
         window.styleMask = [.titled, .closable, .miniaturizable]
         window.setContentSize(NSSize(width: 720, height: 420))
         window.center()

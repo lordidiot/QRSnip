@@ -3,7 +3,7 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
-PRODUCT_NAME="QRRegionScanner"
+PRODUCT_NAME="QRSnip"
 BUILD_DIR="$ROOT_DIR/.build/release"
 APP_DIR="$ROOT_DIR/dist/$PRODUCT_NAME.app"
 CONTENTS_DIR="$APP_DIR/Contents"

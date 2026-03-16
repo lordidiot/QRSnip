@@ -2,19 +2,19 @@
 import PackageDescription
 
 let package = Package(
-    name: "QRRegionScanner",
+    name: "QRSnip",
     platforms: [
         .macOS(.v14)
     ],
     products: [
         .executable(
-            name: "QRRegionScanner",
-            targets: ["QRRegionScanner"]
+            name: "QRSnip",
+            targets: ["QRSnip"]
         )
     ],
     targets: [
         .executableTarget(
-            name: "QRRegionScanner"
+            name: "QRSnip"
         )
     ]
 )

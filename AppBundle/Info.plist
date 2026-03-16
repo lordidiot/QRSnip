@@ -5,13 +5,13 @@
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
     <key>CFBundleExecutable</key>
-    <string>QRRegionScanner</string>
+    <string>QRSnip</string>
     <key>CFBundleIdentifier</key>
-    <string>com.local.QRRegionScanner</string>
+    <string>com.local.QRSnip</string>
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
     <key>CFBundleName</key>
-    <string>QRRegionScanner</string>
+    <string>QRSnip</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
