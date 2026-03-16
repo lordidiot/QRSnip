@@ -12,6 +12,19 @@ final class AppCoordinator: NSObject, NSApplicationDelegate {
         beginFlow()
     }
 
+    func applicationDidResignActive(_ notification: Notification) {
+        let hasVisibleResult = resultWindowController?.window?.isVisible == true
+        let hasActiveOverlay = selectionController != nil
+
+        guard hasVisibleResult || hasActiveOverlay else { return }
+
+        DispatchQueue.main.async {
+            if !NSApp.isActive {
+                NSApp.terminate(nil)
+            }
+        }
+    }
+
     @MainActor
     private func beginFlow() {
         NSApp.activate(ignoringOtherApps: true)
@@ -98,7 +111,10 @@ final class AppCoordinator: NSObject, NSApplicationDelegate {
         NSApp.activate(ignoringOtherApps: true)
 
         let controller = ResultsWindowController(result: result)
-        controller.onClose = { NSApp.terminate(nil) }
+        controller.onClose = { [weak self] in
+            self?.resultWindowController = nil
+            NSApp.terminate(nil)
+        }
         resultWindowController = controller
         controller.showWindow(nil)
         controller.window?.makeKeyAndOrderFront(nil)
