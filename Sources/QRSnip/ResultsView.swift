@@ -34,15 +34,21 @@ private struct SuccessResultsView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
+            LazyVStack(alignment: .leading, spacing: 18) {
                 Text(payloads.count == 1 ? "1 QR payload found" : "\(payloads.count) QR payloads found")
                     .font(.title2.weight(.semibold))
 
                 ForEach(Array(payloads.enumerated()), id: \.element.id) { index, payload in
-                    VStack(alignment: .leading, spacing: 10) {
+                    VStack(alignment: .leading, spacing: 12) {
                         HStack {
-                            Text("Payload \(index + 1)")
-                                .font(.headline)
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text("Payload \(index + 1)")
+                                    .font(.headline)
+
+                                Text(payload.openableURL == nil ? "Selectable plain text" : "Selectable text with openable link")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
 
                             Spacer()
 
@@ -50,18 +56,31 @@ private struct SuccessResultsView: View {
                                 NSPasteboard.general.clearContents()
                                 NSPasteboard.general.setString(payload.value, forType: .string)
                             }
+                            .buttonStyle(.bordered)
 
                             if let url = payload.openableURL {
                                 Button("Open") {
                                     NSWorkspace.shared.open(url)
                                 }
+                                .buttonStyle(.borderedProminent)
                             }
                         }
 
-                        SelectableTextView(text: payload.value)
-                            .frame(minHeight: 110)
+                        Text(payload.value)
+                            .textSelection(.enabled)
+                            .font(.system(size: 13, weight: .regular, design: .monospaced))
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(14)
+                            .background(
+                                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                                    .fill(Color(nsColor: .textBackgroundColor))
+                            )
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                                    .stroke(Color(nsColor: .separatorColor), lineWidth: 1)
+                            )
                     }
-                    .padding(16)
+                    .padding(18)
                     .background(
                         RoundedRectangle(cornerRadius: 12, style: .continuous)
                             .fill(Color(nsColor: .windowBackgroundColor))
@@ -147,44 +166,6 @@ private struct PreviewSection: View {
         }
         .onAppear {
             isExpanded = startsExpanded
-        }
-    }
-}
-
-private struct SelectableTextView: NSViewRepresentable {
-    let text: String
-
-    func makeNSView(context: Context) -> NSScrollView {
-        let textView = NSTextView()
-        textView.isEditable = false
-        textView.isSelectable = true
-        textView.isVerticallyResizable = true
-        textView.isHorizontallyResizable = false
-        textView.isRichText = false
-        textView.importsGraphics = false
-        textView.drawsBackground = false
-        textView.font = .monospacedSystemFont(ofSize: 13, weight: .regular)
-        textView.minSize = NSSize(width: 0, height: 0)
-        textView.maxSize = NSSize(width: CGFloat.greatestFiniteMagnitude, height: CGFloat.greatestFiniteMagnitude)
-        textView.textContainerInset = NSSize(width: 8, height: 8)
-        textView.textContainer?.containerSize = NSSize(width: 0, height: CGFloat.greatestFiniteMagnitude)
-        textView.textContainer?.widthTracksTextView = true
-        textView.string = text
-
-        let scrollView = NSScrollView()
-        scrollView.hasVerticalScroller = true
-        scrollView.autohidesScrollers = true
-        scrollView.borderType = .bezelBorder
-        scrollView.drawsBackground = true
-        scrollView.backgroundColor = .textBackgroundColor
-        scrollView.documentView = textView
-        return scrollView
-    }
-
-    func updateNSView(_ nsView: NSScrollView, context: Context) {
-        guard let textView = nsView.documentView as? NSTextView else { return }
-        if textView.string != text {
-            textView.string = text
         }
     }
 }

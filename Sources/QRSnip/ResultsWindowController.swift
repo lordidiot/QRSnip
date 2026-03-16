@@ -10,8 +10,9 @@ final class ResultsWindowController: NSWindowController, NSWindowDelegate {
 
         let window = ResultsWindow(contentViewController: hostingController)
         window.title = "QRSnip Results"
-        window.styleMask = [.titled, .closable, .miniaturizable]
-        window.setContentSize(NSSize(width: 720, height: 420))
+        window.styleMask = [.titled, .closable, .miniaturizable, .resizable]
+        window.setContentSize(NSSize(width: 760, height: 520))
+        window.minSize = NSSize(width: 680, height: 420)
         window.center()
         window.isReleasedWhenClosed = false
 
