@@ -14,6 +14,11 @@ enum ScreenCaptureError: LocalizedError {
 
 struct ScreenCaptureService {
     func capture(region: SelectedRegion) throws -> CGImage {
+        let pixelWidth = CGFloat(CGDisplayPixelsWide(region.displayID))
+        let pixelHeight = CGFloat(CGDisplayPixelsHigh(region.displayID))
+        let scaleX = pixelWidth / region.displayFrame.width
+        let scaleY = pixelHeight / region.displayFrame.height
+
         let localRect = CGRect(
             x: region.rect.minX - region.displayFrame.minX,
             y: region.rect.minY - region.displayFrame.minY,
@@ -22,10 +27,10 @@ struct ScreenCaptureService {
         )
 
         let pixelRect = CGRect(
-            x: localRect.minX * region.backingScaleFactor,
-            y: (region.displayFrame.height - localRect.maxY) * region.backingScaleFactor,
-            width: localRect.width * region.backingScaleFactor,
-            height: localRect.height * region.backingScaleFactor
+            x: localRect.minX * scaleX,
+            y: (region.displayFrame.height - localRect.maxY) * scaleY,
+            width: localRect.width * scaleX,
+            height: localRect.height * scaleY
         ).integral
 
         guard let image = CGDisplayCreateImage(region.displayID, rect: pixelRect) else {

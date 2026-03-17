@@ -57,8 +57,7 @@ final class SelectionOverlayController: NSObject {
             SelectedRegion(
                 displayID: CGDirectDisplayID(number.uint32Value),
                 rect: rect,
-                displayFrame: screen.frame,
-                backingScaleFactor: screen.backingScaleFactor
+                displayFrame: screen.frame
             )
         )
     }

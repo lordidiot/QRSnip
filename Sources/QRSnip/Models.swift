@@ -5,7 +5,6 @@ struct SelectedRegion {
     let displayID: CGDirectDisplayID
     let rect: CGRect
     let displayFrame: CGRect
-    let backingScaleFactor: CGFloat
 }
 
 struct QRCodePayload: Identifiable {
